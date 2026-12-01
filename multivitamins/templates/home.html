@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hurricane Agrik | Fuel Your Potential</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: '#102A22',
+                        green: '#C5F36A',
+                        peach: '#FFAD87',
+                        peachSoft: '#FCEEE6',
+                        cream: '#F5F5EE',
+                        muted: '#829088',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: #F5F5EE;
+            color: #102A22;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        ::selection {
+            background: #FFAD87;
+            color: #102A22;
+        }
+
+        .hero-bg {
+            background:
+                linear-gradient(180deg, rgba(8,31,24,.94) 0%, rgba(8,31,24,.84) 60%, rgba(28,22,19,.75) 100%),
+                url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=90') center/cover;
+        }
+
+        @media (min-width: 768px) {
+            .hero-bg {
+                background:
+                    linear-gradient(90deg, rgba(8,31,24,.96) 0%, rgba(8,31,24,.78) 48%, rgba(28,22,19,.2) 100%),
+                    url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=90') center/cover;
+            }
+        }
+
+        .spotlight {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .spotlight::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            opacity: 0;
+            background: radial-gradient(
+                450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(255,173,135,.22),
+                transparent 65%
+            );
+            transition: opacity .3s ease;
+            pointer-events: none;
+        }
+
+        @media (hover: hover) {
+            .spotlight:hover::before { opacity: 1; }
+            .product-card:hover .product-image {
+                transform: scale(1.07) rotate(-2deg);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .75s ease, transform .75s cubic-bezier(.2,.8,.2,1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .magnetic {
+            transition: transform .2s ease-out;
+        }
+
+        .product-image {
+            transition: transform .65s cubic-bezier(.2,.8,.2,1);
+        }
+
+        .marquee {
+            animation: marquee 28s linear infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .marquee, .float { animation: none; }
+            .reveal { opacity: 1; transform: none; }
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .float {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .nav-link::after {
+            content: "";
+            display: block;
+            width: 0;
+            height: 1px;
+            background: #FFAD87;
+            transition: width .3s ease;
+        }
+
+        .nav-link:hover::after { width: 100%; }
+
+        .menu-panel {
+            transition: max-height .35s ease, opacity .25s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        .menu-panel.open {
+            max-height: 420px;
+            opacity: 1;
+        }
+
+        /* Hide scrollbars for mobile filter strip */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+
+<body class="font-sans antialiased">
+
+<!-- NAVIGATION -->
+<header class="absolute top-0 left-0 w-full z-50 text-white">
+    <nav class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 h-20 md:h-24 flex items-center justify-between">
+
+        <a href="#" class="flex items-center gap-2 shrink-0">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 bg-green rounded-full flex items-center justify-center text-forest">
+                <i data-lucide="leaf" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            </div>
+            <span class="font-display font-bold text-xl sm:text-2xl tracking-tight">
+                Hurricane <span class="text-green">Agrik.</span>
+            </span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-7 lg:gap-10 text-sm text-white/80">
+            <a href="#home" class="nav-link hover:text-peach transition">Home</a>
+            <a href="#products" class="nav-link hover:text-peach transition">Supplements</a>
+            <a href="#about" class="nav-link hover:text-peach transition">Our Story</a>
+            <a href="#benefits" class="nav-link hover:text-peach transition">Why Hurricane Agrik</a>
+            <a href="#contact" class="nav-link hover:text-peach transition">Contact</a>
+        </div>
+
+        <div class="hidden md:flex items-center gap-5">
+            <a href="#products" class="magnetic bg-green text-forest px-5 lg:px-6 py-3 rounded-full font-bold text-sm hover:bg-peach transition whitespace-nowrap">
+                Shop Collection <span class="ml-1.5">↗</span>
+            </a>
+        </div>
+
+        <button id="menuBtn" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2 -mr-2 text-white focus:outline-none">
+            <i id="menuIconOpen" data-lucide="menu" class="w-7 h-7"></i>
+            <i id="menuIconClose" data-lucide="x" class="w-7 h-7 hidden"></i>
+        </button>
+    </nav>
+
+    <div id="mobileMenu" class="menu-panel md:hidden bg-forest/95 backdrop-blur-md border-b border-white/10 px-5 sm:px-6 shadow-2xl">
+        <div class="flex flex-col gap-4 py-6 text-base font-medium">
+            <a href="#home" class="py-1 hover:text-peach transition">Home</a>
+            <a href="#products" class="py-1 hover:text-peach transition">Supplements</a>
+            <a href="#about" class="py-1 hover:text-peach transition">Our Story</a>
+            <a href="#benefits" class="py-1 hover:text-peach transition">Why Hurricane Agrik</a>
+            <a href="#contact" class="py-1 hover:text-peach transition">Contact</a>
+            <a href="#products" class="mt-2 bg-green text-forest text-center py-3.5 rounded-full font-bold text-sm hover:bg-peach transition">
+                Shop Collection ↗
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero-bg min-h-[100svh] md:min-h-[760px] lg:min-h-[850px] flex items-center relative text-white">
+
+    <div class="absolute inset-0 bg-forest/10"></div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 w-full relative z-10 pt-28 sm:pt-32 pb-16 sm:pb-24">
+
+        <div class="max-w-3xl">
+
+            <div class="reveal flex items-center gap-3 mb-6 sm:mb-8">
+                <span class="w-8 sm:w-10 h-px bg-peach shrink-0"></span>
+                <span class="text-peach uppercase tracking-[.2em] sm:tracking-[.25em] text-[11px] sm:text-xs font-bold">
+                    Science meets performance
+                </span>
+            </div>
+
+            <h1 class="reveal font-display text-[2.75rem] leading-[1.02] sm:text-6xl md:text-8xl lg:text-[105px] sm:leading-[.98] tracking-tight font-bold">
+                FUEL YOUR
+                <span class="text-green block">POTENTIAL.</span>
+            </h1>
+
+            <p class="reveal text-white/75 text-sm sm:text-base md:text-lg leading-7 sm:leading-8 max-w-lg mt-6 sm:mt-8">
+                Premium supplements designed to support your fitness journey,
+                elevate your everyday performance and help you become your strongest self.
+            </p>
+
+            <div class="reveal flex flex-col sm:flex-row sm:flex-wrap gap-3.5 sm:gap-4 mt-8 sm:mt-10">
+                <a href="#products" class="magnetic bg-green text-forest rounded-full px-7 sm:px-8 py-4 font-bold text-sm sm:text-base hover:bg-peach transition flex items-center justify-center gap-3">
+                    Explore Products
+                    <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                </a>
+
+                <a href="#about" class="border border-peach/40 rounded-full px-7 sm:px-8 py-4 font-semibold text-sm sm:text-base text-center hover:bg-peach hover:text-forest hover:border-peach transition">
+                    Discover Our Story
+                </a>
+            </div>
+
+            <div class="reveal grid grid-cols-3 gap-4 sm:gap-10 mt-14 sm:mt-20 pt-7 sm:pt-8 border-t border-white/20 max-w-xl">
+                <div>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-peach">20+</h3>
+                    <p class="text-[11px] sm:text-xs text-white/60 mt-1.5 sm:mt-2">Premium Products</p>
+                </div>
+                <div>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold">100%</h3>
+                    <p class="text-[11px] sm:text-xs text-white/60 mt-1.5 sm:mt-2">Quality Focused</p>
+                </div>
+                <div>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-peach">24/7</h3>
+                    <p class="text-[11px] sm:text-xs text-white/60 mt-1.5 sm:mt-2">Your Wellness</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="absolute bottom-10 right-10 hidden lg:flex items-center gap-4 text-peach/70 text-xs uppercase tracking-widest">
+        <span>Scroll to explore</span>
+        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<section class="bg-green py-4 sm:py-5 overflow-hidden border-y border-forest/10">
+    <div class="marquee flex whitespace-nowrap items-center gap-8 sm:gap-12 w-max">
+        <div class="flex gap-8 sm:gap-12 items-center">
+            <span class="font-display font-bold text-base sm:text-xl">TRAIN HARDER</span>
+            <span class="bg-peach text-forest w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-bold">✳</span>
+            <span class="font-display font-bold text-base sm:text-xl">RECOVER SMARTER</span>
+            <span class="bg-peach text-forest w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-bold">✳</span>
+            <span class="font-display font-bold text-base sm:text-xl">LIVE STRONGER</span>
+            <span class="bg-peach text-forest w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-bold">✳</span>
+            <span class="font-display font-bold text-base sm:text-xl">FEEL BETTER</span>
+            <span class="bg-peach text-forest w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-bold">✳</span>
+        </div>
+        <div class="flex gap-8 sm:gap-12 items-center" aria-hidden="true">
+            <span class="font-display font-bold text-base sm:text-xl">TRAIN HARDER</span>
+            <span class="bg-peach text-forest w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-bold">✳</span>
+            <span class="font-display font-bold text-base sm:text-xl">RECOVER SMARTER</span>
+            <span class="bg-peach text-forest w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-bold">✳</span>
+            <span class="font-display font-bold text-base sm:text-xl">LIVE STRONGER</span>
+            <span class="bg-peach text-forest w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-bold">✳</span>
+            <span class="font-display font-bold text-base sm:text-xl">FEEL BETTER</span>
+            <span class="bg-peach text-forest w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-bold">✳</span>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="py-16 sm:py-24 lg:py-28 px-5 sm:px-6 lg:px-10">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 mb-10 sm:mb-14">
+
+            <div class="reveal">
+                <p class="text-xs sm:text-sm text-[#C7653B] font-bold tracking-[.2em] uppercase mb-3 sm:mb-4">
+                    The collection
+                </p>
+                <h2 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.08]">
+                    Built for your <br>
+                    <span class="text-green-700">next level.</span>
+                </h2>
+            </div>
+
+            <p class="reveal text-gray-500 text-sm sm:text-base max-w-sm leading-7">
+                Discover a carefully selected range of supplements
+                designed to complement your training and wellness goals.
+            </p>
+        </div>
+
+        <!-- CATEGORY FILTERS -->
+        <div class="reveal flex items-center gap-2.5 sm:gap-3 mb-8 sm:mb-10 overflow-x-auto no-scrollbar pb-1">
+            <button class="filter-btn shrink-0 bg-forest text-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition" data-filter="all">All Products</button>
+            <button class="filter-btn shrink-0 bg-white border border-gray-200 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-medium hover:bg-peach hover:border-peach transition" data-filter="protein">Protein</button>
+            <button class="filter-btn shrink-0 bg-white border border-gray-200 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-medium hover:bg-peach hover:border-peach transition" data-filter="performance">Performance</button>
+            <button class="filter-btn shrink-0 bg-white border border-gray-200 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-medium hover:bg-peach hover:border-peach transition" data-filter="wellness">Wellness</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+
+            <!-- PRODUCT 1 -->
+            <article class="product-card spotlight reveal bg-white rounded-3xl p-4 group flex flex-col border border-transparent hover:border-peach/60 transition-colors" data-category="protein">
+                <div class="relative bg-peachSoft rounded-2xl h-60 sm:h-[260px] lg:h-[280px] flex items-center justify-center overflow-hidden">
+                    <span class="absolute top-3.5 left-3.5 bg-peach text-forest text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full z-10">Bestseller</span>
+                    <img class="product-image w-full h-full object-cover" src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=700&q=85" alt="Whey protein supplement">
+                    <button class="absolute bottom-3.5 right-3.5 w-10 h-10 sm:w-11 sm:h-11 bg-forest text-white rounded-full flex items-center justify-center hover:bg-peach hover:text-forest transition" aria-label="View whey protein">
+                        <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="pt-5 pb-2 px-1 flex-1 flex flex-col justify-between">
+                    <div>
+                        <p class="text-[11px] text-[#C7653B] font-semibold uppercase tracking-widest mb-1.5">Protein / Recovery</p>
+                        <h3 class="font-display font-bold text-lg sm:text-xl">Whey Protein</h3>
+                        <p class="text-gray-500 text-sm mt-2 leading-6">Premium protein powder to support muscle recovery and daily protein intake.</p>
+                    </div>
+                    <div class="flex justify-between items-center mt-6 pt-3 border-t border-peachSoft">
+                        <span class="font-bold text-base sm:text-lg">₦45,000</span>
+                        <button class="text-xs sm:text-sm font-bold underline decoration-peach decoration-2 underline-offset-4 hover:text-[#C7653B] transition">View Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 2 -->
+            <article class="product-card spotlight reveal bg-white rounded-3xl p-4 group flex flex-col border border-transparent hover:border-peach/60 transition-colors" data-category="performance">
+                <div class="relative bg-[#EAEFE7] rounded-2xl h-60 sm:h-[260px] lg:h-[280px] flex items-center justify-center overflow-hidden">
+                    <span class="absolute top-3.5 left-3.5 bg-forest text-peach text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full z-10">Popular</span>
+                    <img class="product-image w-full h-full object-cover" src="https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=700&q=85" alt="Creatine supplement">
+                    <button class="absolute bottom-3.5 right-3.5 w-10 h-10 sm:w-11 sm:h-11 bg-forest text-white rounded-full flex items-center justify-center hover:bg-peach hover:text-forest transition" aria-label="View creatine">
+                        <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="pt-5 pb-2 px-1 flex-1 flex flex-col justify-between">
+                    <div>
+                        <p class="text-[11px] text-gray-400 uppercase tracking-widest mb-1.5">Strength / Performance</p>
+                        <h3 class="font-display font-bold text-lg sm:text-xl">Creatine Monohydrate</h3>
+                        <p class="text-gray-500 text-sm mt-2 leading-6">A simple creatine formula for supporting strength and high-intensity exercise.</p>
+                    </div>
+                    <div class="flex justify-between items-center mt-6 pt-3 border-t border-gray-100">
+                        <span class="font-bold text-base sm:text-lg">₦28,000</span>
+                        <button class="text-xs sm:text-sm font-bold underline decoration-peach decoration-2 underline-offset-4 hover:text-[#C7653B] transition">View Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 3 -->
+            <article class="product-card spotlight reveal bg-white rounded-3xl p-4 group flex flex-col border border-transparent hover:border-peach/60 transition-colors" data-category="wellness">
+                <div class="relative bg-peachSoft rounded-2xl h-60 sm:h-[260px] lg:h-[280px] flex items-center justify-center overflow-hidden">
+                    <img class="product-image w-full h-full object-cover" src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=85" alt="Vitamin supplement">
+                    <button class="absolute bottom-3.5 right-3.5 w-10 h-10 sm:w-11 sm:h-11 bg-forest text-white rounded-full flex items-center justify-center hover:bg-peach hover:text-forest transition" aria-label="View vitamins">
+                        <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="pt-5 pb-2 px-1 flex-1 flex flex-col justify-between">
+                    <div>
+                        <p class="text-[11px] text-[#C7653B] font-semibold uppercase tracking-widest mb-1.5">Daily Health / Wellness</p>
+                        <h3 class="font-display font-bold text-lg sm:text-xl">Daily Multivitamin</h3>
+                        <p class="text-gray-500 text-sm mt-2 leading-6">A daily blend of essential vitamins and minerals to complement your diet.</p>
+                    </div>
+                    <div class="flex justify-between items-center mt-6 pt-3 border-t border-peachSoft">
+                        <span class="font-bold text-base sm:text-lg">₦18,500</span>
+                        <button class="text-xs sm:text-sm font-bold underline decoration-peach decoration-2 underline-offset-4 hover:text-[#C7653B] transition">View Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 4 -->
+            <article class="product-card spotlight reveal bg-white rounded-3xl p-4 group flex flex-col border border-transparent hover:border-peach/60 transition-colors" data-category="performance">
+                <div class="relative bg-[#EAEFE7] rounded-2xl h-60 sm:h-[260px] lg:h-[280px] flex items-center justify-center overflow-hidden">
+                    <span class="absolute top-3.5 left-3.5 bg-green text-forest text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full z-10">New</span>
+                    <img class="product-image w-full h-full object-cover" src="https://images.unsplash.com/photo-1622484211148-2f5e7f5f5e6c?auto=format&fit=crop&w=700&q=85" alt="Pre workout supplement">
+                    <button class="absolute bottom-3.5 right-3.5 w-10 h-10 sm:w-11 sm:h-11 bg-forest text-white rounded-full flex items-center justify-center hover:bg-peach hover:text-forest transition" aria-label="View pre-workout">
+                        <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="pt-5 pb-2 px-1 flex-1 flex flex-col justify-between">
+                    <div>
+                        <p class="text-[11px] text-gray-400 uppercase tracking-widest mb-1.5">Energy / Performance</p>
+                        <h3 class="font-display font-bold text-lg sm:text-xl">Pre-Workout</h3>
+                        <p class="text-gray-500 text-sm mt-2 leading-6">A pre-training formula designed to complement your workout routine.</p>
+                    </div>
+                    <div class="flex justify-between items-center mt-6 pt-3 border-t border-gray-100">
+                        <span class="font-bold text-base sm:text-lg">₦32,000</span>
+                        <button class="text-xs sm:text-sm font-bold underline decoration-peach decoration-2 underline-offset-4 hover:text-[#C7653B] transition">View Details</button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="text-center mt-10 sm:mt-14 reveal">
+            <a href="#contact" class="magnetic inline-flex items-center justify-center w-full sm:w-auto gap-3 bg-forest text-white rounded-full px-8 sm:px-9 py-4 font-bold text-sm sm:text-base hover:bg-peach hover:text-forest transition">
+                Explore All Products
+                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- BRAND STORY -->
+<section id="about" class="bg-forest text-white py-16 sm:py-24 lg:py-28 px-5 sm:px-6 lg:px-10">
+
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 sm:gap-16 items-center">
+
+        <div class="reveal relative pb-4 sm:pb-0">
+            <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=1100&q=90"
+                 class="rounded-3xl w-full h-[340px] sm:h-[460px] lg:h-[550px] object-cover ring-1 ring-peach/20" alt="Athlete training in gym">
+
+            <div class="absolute bottom-0 right-3 sm:-bottom-6 sm:right-6 bg-peach text-forest p-5 sm:p-7 rounded-2xl shadow-xl float">
+                <p class="font-display font-bold text-3xl sm:text-4xl">01.</p>
+                <p class="font-bold text-xs sm:text-sm mt-1.5 sm:mt-2">Progress over<br>perfection.</p>
+            </div>
+        </div>
+
+        <div class="reveal lg:pl-10">
+            <p class="text-peach uppercase tracking-[.2em] sm:tracking-[.25em] text-xs font-bold mb-4 sm:mb-6">More than supplements</p>
+
+            <h2 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold leading-[1.1]">
+                Your journey.<br>
+                Your discipline.<br>
+                <span class="text-green">Your strength.</span>
+            </h2>
+
+            <p class="text-white/65 text-sm sm:text-base leading-7 sm:leading-8 mt-6 sm:mt-8">
+                At Hurricane Agrik, we believe that better performance begins
+                with better habits. We bring together thoughtfully selected
+                supplements to support people who take their health,
+                fitness and everyday wellbeing seriously.
+            </p>
+
+            <p class="text-white/65 text-sm sm:text-base leading-7 sm:leading-8 mt-4">
+                Whether you are starting your fitness journey or refining
+                your routine, we're here to help you make informed choices.
+            </p>
+
+            <a href="#benefits" class="inline-flex items-center gap-3 text-peach font-bold text-sm sm:text-base mt-8 sm:mt-10 hover:gap-5 transition-all">
+                Discover our philosophy
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits" class="py-16 sm:py-24 lg:py-28 px-5 sm:px-6 lg:px-10">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal">
+            <p class="text-[#C7653B] uppercase tracking-[.2em] text-xs font-bold mb-4 sm:mb-5">The Hurricane Agrik difference</p>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl md:text-6xl leading-[1.1]">Better choices.<br>Better <span class="text-green-700">everyday.</span></h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+
+            <div class="spotlight reveal bg-white p-7 sm:p-10 rounded-3xl border border-peachSoft">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-green rounded-2xl flex items-center justify-center mb-6 sm:mb-8">
+                    <i data-lucide="flask-conical" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl">Quality First</h3>
+                <p class="text-gray-500 text-sm sm:text-base leading-7 mt-3 sm:mt-4">We prioritize product quality, transparent ingredient information and responsible sourcing.</p>
+            </div>
+
+            <div class="spotlight reveal bg-white p-7 sm:p-10 rounded-3xl border border-peachSoft">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-peach rounded-2xl flex items-center justify-center mb-6 sm:mb-8 text-forest">
+                    <i data-lucide="dumbbell" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl">Performance Focused</h3>
+                <p class="text-gray-500 text-sm sm:text-base leading-7 mt-3 sm:mt-4">Products selected to complement your exercise, nutrition and recovery routines.</p>
+            </div>
+
+            <div class="spotlight reveal bg-white p-7 sm:p-10 rounded-3xl border border-peachSoft">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-green rounded-2xl flex items-center justify-center mb-6 sm:mb-8">
+                    <i data-lucide="heart-handshake" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl">Customer First</h3>
+                <p class="text-gray-500 text-sm sm:text-base leading-7 mt-3 sm:mt-4">Helpful product information and a customer experience that puts your needs first.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="bg-peachSoft/80 py-16 sm:py-24 lg:py-28 px-5 sm:px-6 lg:px-10">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="text-center reveal mb-10 sm:mb-14">
+            <p class="text-[#C7653B] uppercase tracking-[.2em] text-xs font-bold mb-4 sm:mb-5">Community</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold">Made for the <span class="text-green-700">driven.</span></h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+
+            <div class="reveal bg-white p-7 sm:p-9 rounded-3xl flex flex-col justify-between shadow-sm">
+                <div>
+                    <div class="text-[#E07A4F] text-2xl sm:text-3xl tracking-widest">★★★★★</div>
+                    <p class="text-gray-600 text-sm sm:text-base leading-7 sm:leading-8 mt-5 sm:mt-6">"Great product selection. I appreciate being able to find products that fit my training routine."</p>
+                </div>
+                <div class="mt-6 sm:mt-8 pt-4 border-t border-peachSoft">
+                    <p class="font-bold text-sm sm:text-base">David O.</p>
+                    <p class="text-xs text-gray-400 mt-1">Fitness enthusiast</p>
+                </div>
+            </div>
+
+            <div class="reveal bg-white p-7 sm:p-9 rounded-3xl flex flex-col justify-between shadow-sm">
+                <div>
+                    <div class="text-[#E07A4F] text-2xl sm:text-3xl tracking-widest">★★★★★</div>
+                    <p class="text-gray-600 text-sm sm:text-base leading-7 sm:leading-8 mt-5 sm:mt-6">"The product information makes it easier to understand what I'm buying and how it fits into my routine."</p>
+                </div>
+                <div class="mt-6 sm:mt-8 pt-4 border-t border-peachSoft">
+                    <p class="font-bold text-sm sm:text-base">Sarah A.</p>
+                    <p class="text-xs text-gray-400 mt-1">Wellness enthusiast</p>
+                </div>
+            </div>
+
+            <div class="reveal bg-white p-7 sm:p-9 rounded-3xl flex flex-col justify-between shadow-sm">
+                <div>
+                    <div class="text-[#E07A4F] text-2xl sm:text-3xl tracking-widest">★★★★★</div>
+                    <p class="text-gray-600 text-sm sm:text-base leading-7 sm:leading-8 mt-5 sm:mt-6">"A clean shopping experience and a selection that makes choosing my supplements much easier."</p>
+                </div>
+                <div class="mt-6 sm:mt-8 pt-4 border-t border-peachSoft">
+                    <p class="font-bold text-sm sm:text-base">Michael E.</p>
+                    <p class="text-xs text-gray-400 mt-1">Gym enthusiast</p>
+                </div>
+            </div>
+
+        </div>
+        <p class="text-xs text-gray-400 text-center mt-8">Illustrative testimonials. Replace with verified customer reviews before publishing.</p>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="bg-forest py-16 sm:py-24 px-5 sm:px-6 lg:px-10 text-white" id="contact">
+
+    <div class="max-w-4xl mx-auto text-center reveal">
+
+        <div class="w-12 h-12 sm:w-14 sm:h-14 bg-peach rounded-full flex items-center justify-center mx-auto mb-6 sm:mb-8 text-forest">
+            <i data-lucide="mail" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        </div>
+
+        <p class="text-peach uppercase tracking-[.2em] text-xs font-bold mb-4 sm:mb-5">Stay in the loop</p>
+
+        <h2 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold leading-[1.1]">
+            Your next level<br>starts <span class="text-green">here.</span>
+        </h2>
+
+        <p class="text-white/60 text-sm sm:text-base mt-5 sm:mt-6 leading-7 max-w-lg mx-auto">
+            Get product updates, wellness insights and exclusive offers delivered to your inbox.
+        </p>
+
+        <form id="newsletterForm" class="max-w-xl mx-auto mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3">
+            <input type="email" required placeholder="Enter your email address"
+                class="w-full flex-1 bg-white/10 border border-white/20 rounded-full px-6 sm:px-7 py-3.5 sm:py-4 text-sm sm:text-base outline-none focus:border-peach text-white placeholder:text-white/40">
+            <button class="magnetic w-full sm:w-auto bg-green text-forest font-bold text-sm sm:text-base px-8 py-3.5 sm:py-4 rounded-full hover:bg-peach transition shrink-0">
+                Subscribe ↗
+            </button>
+        </form>
+        <p id="newsletterMessage" class="text-peach text-sm mt-4"></p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#091D17] text-white px-5 sm:px-6 lg:px-10 pt-14 sm:pt-16 pb-8">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 sm:gap-12 pb-12 sm:pb-16">
+
+            <div class="sm:col-span-2">
+                <a href="#" class="flex items-center gap-2">
+                    <div class="w-9 h-9 bg-green rounded-full flex items-center justify-center text-forest">
+                        <i data-lucide="leaf" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-display font-bold text-2xl">Hurricane <span class="text-green">Agrik.</span></span>
+                </a>
+                <p class="text-white/45 text-sm sm:text-base max-w-sm mt-5 sm:mt-6 leading-7">
+                    Fuel your potential. Discover premium supplements
+                    and make every day a step towards a stronger you.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-4 sm:mb-6 text-sm sm:text-base text-peach">Explore</h4>
+                <ul class="space-y-3 sm:space-y-4 text-white/50 text-sm">
+                    <li><a href="#home" class="hover:text-peach transition">Home</a></li>
+                    <li><a href="#products" class="hover:text-peach transition">Products</a></li>
+                    <li><a href="#about" class="hover:text-peach transition">Our Story</a></li>
+                    <li><a href="#benefits" class="hover:text-peach transition">Why Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-4 sm:mb-6 text-sm sm:text-base text-peach">Get in touch</h4>
+                <ul class="space-y-3 sm:space-y-4 text-white/50 text-sm">
+                    <li><a href="mailto:hello@Hurricaneagrik.com" class="hover:text-peach transition break-all">hello@Hurricaneagrik.com</a></li>
+                    <li><a href="#" class="hover:text-peach transition">Instagram</a></li>
+                    <li><a href="#" class="hover:text-peach transition">Facebook</a></li>
+                    <li><a href="#" class="hover:text-peach transition">WhatsApp</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between gap-4 sm:gap-5 text-xs text-white/40">
+            <p>© 2026 Hurricane Agrik. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-peach transition">Privacy Policy</a>
+                <a href="#" class="hover:text-peach transition">Terms & Conditions</a>
+            </div>
+        </div>
+
+        <p class="text-[11px] text-white/30 mt-6 leading-5">
+            Supplements are not intended to diagnose, treat, cure or prevent any disease.
+            Always read product labels and consult a qualified healthcare professional
+            before using supplements.
+        </p>
+
+    </div>
+</footer>
+
+<script>
+    // Lucide icons
+    lucide.createIcons();
+
+    // Mobile navigation
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function toggleMenu(forceState) {
+        const isOpen = typeof forceState === 'boolean' ? forceState : !mobileMenu.classList.contains('open');
+        mobileMenu.classList.toggle('open', isOpen);
+        menuBtn.setAttribute('aria-expanded', isOpen);
+        menuIconOpen.classList.toggle('hidden', isOpen);
+        menuIconClose.classList.toggle('hidden', !isOpen);
+    }
+
+    menuBtn.addEventListener('click', () => toggleMenu());
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => toggleMenu(false));
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Cursor spotlight (desktop pointers only)
+    document.querySelectorAll('.spotlight').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            if (window.matchMedia('(pointer: coarse)').matches) return;
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+    });
+
+    // Magnetic buttons (desktop pointers only)
+    document.querySelectorAll('.magnetic').forEach(button => {
+        button.addEventListener('mousemove', (e) => {
+            if (window.matchMedia('(pointer: coarse)').matches) return;
+            const rect = button.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            button.style.transform = `translate(${x * 0.16}px, ${y * 0.16}px)`;
+        });
+
+        button.addEventListener('mouseleave', () => {
+            button.style.transform = 'translate(0, 0)';
+        });
+    });
+
+    // Product category filters
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const products = document.querySelectorAll('.product-card');
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const filter = button.dataset.filter;
+
+            filterButtons.forEach(btn => {
+                btn.classList.remove('bg-forest', 'text-white');
+                btn.classList.add('bg-white');
+            });
+
+            button.classList.add('bg-forest', 'text-white');
+            button.classList.remove('bg-white');
+
+            products.forEach(product => {
+                const match = filter === 'all' || product.dataset.category === filter;
+                product.style.display = match ? '' : 'none';
+            });
+        });
+    });
+
+    // Newsletter demo
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('newsletterMessage').textContent =
+            'Thank you! Connect a newsletter service to receive subscriptions.';
+        e.target.reset();
+    });
+</script>
+
+</body>
+</html>
